@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shohanur Rahman Shohan | Senior SQA Engineer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Shohanur Rahman Shohan, Senior SQA Engineer with 4+ years in product QA: Playwright + TypeScript automation, API and performance testing, and fast CI for SaaS and AI products.">
+<meta name="description" content="Shohanur Rahman Shohan, Senior SQA Engineer with 4+ years in product QA: Playwright + TypeScript automation, API testing, and fast CI for SaaS and AI products.">
 <meta name="author" content="Shohanur Rahman Shohan">
 <meta name="theme-color" content="#F2EEE4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11130F" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Shohanur Rahman Shohan · Senior SQA Engineer">
-<meta property="og:description" content="4+ years making SaaS and AI products release-ready with Playwright + TypeScript automation, API and performance testing, and fast CI.">
+<meta property="og:description" content="4+ years making SaaS and AI products release-ready with Playwright + TypeScript automation, API testing, and fast CI.">
 <meta property="og:url" content="https://shohan-qa.vercel.app/">
 <meta property="og:image" content="https://shohan-qa.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   "@type": "Person",
   "name": "Shohanur Rahman Shohan",
   "jobTitle": "QA Engineer",
-  "description": "Senior SQA Engineer with 4+ years in product QA, specializing in Playwright + TypeScript automation, API and performance testing for SaaS and AI products.",
+  "description": "Senior SQA Engineer with 4+ years in product QA, specializing in Playwright + TypeScript automation and API testing for SaaS and AI products.",
   "url": "https://shohan-qa.vercel.app/",
   "image": "https://shohan-qa.vercel.app/photo.png",
   "email": "mailto:shohan.cse.qa@gmail.com",
@@ -73,12 +73,15 @@
   --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --header-h: 64px;
+  --bar-bg: rgba(242, 238, 228, 0.9); /* --bg at 90%: same look as color-mix(), but readable where color-mix() is unsupported */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #11130F;
     --bg-2: #1B1E18;
+    --bar-bg: rgba(17, 19, 15, 0.9);
     --fg: #EEEADF;
     --muted: #A2A596;
     --line: #2E3229;
@@ -93,6 +96,7 @@
 :root[data-theme="dark"] {
   --bg: #11130F;
   --bg-2: #1B1E18;
+  --bar-bg: rgba(17, 19, 15, 0.9);
   --fg: #EEEADF;
   --muted: #A2A596;
   --line: #2E3229;
@@ -108,8 +112,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; overflow-x: hidden; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--header-h)); }
+body { margin: 0; overflow-x: hidden; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
 img { display: block; max-width: 100%; height: auto; }
 svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -117,6 +121,9 @@ a { color: inherit; }
 h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a, button, summary { touch-action: manipulation; }
+h1, h2, h3, h4, .role-title, .flow b, .ba-before, .ba-after { text-wrap: balance; }
+p, .points li, .how li { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 .band :focus-visible { outline-color: var(--lime); }
 .contact :focus-visible { outline-color: var(--lime-ink); }
@@ -132,27 +139,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .arw { width: 22px; height: 13px; flex: none; stroke-linecap: square; stroke-linejoin: miter; stroke-width: 2.2; }
 
 /* Pills */
-.pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1.5px solid var(--fg); border-radius: 999px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s ease; }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1.5px solid var(--fg); border-radius: 999px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s var(--ease-out); }
 .pill svg:not(.arw) { width: 16px; height: 16px; flex: none; }
-.pill:active { transform: translateY(1px); }
 .pill-lime { background: var(--lime); color: var(--lime-ink); border-color: var(--lime-ink); }
-.pill-lime:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+@media (hover: hover) { .pill-lime:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); } }
 .pill-ghost { background: transparent; color: var(--fg); }
-.pill-ghost:hover { background: var(--fg); color: var(--bg); }
+@media (hover: hover) { .pill-ghost:hover { background: var(--fg); color: var(--bg); } }
 .pill-sm { min-height: 40px; padding: 0 16px; font-size: 11.5px; }
 
 /* Header */
-.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--bar-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; gap: 12px; min-height: var(--header-h); }
 .brand { display: inline-flex; align-items: baseline; gap: 6px; margin-right: auto; padding-block: 9px; text-decoration: none; font-size: 26px; line-height: 1; }
 .brand small { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
 .nav { display: none; }
 @media (min-width: 1040px) { .nav { display: flex; gap: 2px; } }
-.nav a { padding: 8px 12px; border-radius: 999px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color .15s ease, background-color .15s ease; }
-.nav a:hover, .nav a[aria-current="true"] { color: var(--fg); background: var(--bg-2); }
+.nav a { position: relative; padding: 8px 12px; border-radius: 999px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color .15s ease, background-color .15s ease; }
+.nav a[aria-current="true"] { color: var(--fg); background: var(--bg-2); }
+@media (hover: hover) { .nav a:hover { color: var(--fg); background: var(--bg-2); } }
 .actions { display: flex; align-items: center; gap: 8px; }
-.icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 50%; color: var(--fg); transition: border-color .15s ease; }
-.icon-btn:hover { border-color: var(--fg); }
+.icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1.5px solid var(--line); border-radius: 50%; color: var(--fg); transition: border-color .15s ease, transform .15s var(--ease-out); }
+@media (hover: hover) { .icon-btn:hover { border-color: var(--fg); } }
 .icon-btn svg { width: 18px; height: 18px; }
 .theme-toggle .i-sun { display: none; }
 @media (prefers-color-scheme: dark) {
@@ -164,7 +171,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hello { display: none; }
 @media (min-width: 560px) { .hello { display: inline-flex; } }
 @media (min-width: 1040px) { .menu-btn { display: none; } }
-.menu { position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 2px solid var(--fg); }
+.menu { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - var(--header-h)); max-height: calc(100dvh - var(--header-h) - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); border-bottom: 2px solid var(--fg); }
 .menu-inner { display: grid; padding-block: 8px 20px; }
 .menu-inner a:not(.pill) { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 30px; line-height: 1; }
 .menu-cta { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -221,9 +228,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* Ticker */
-.ticker { overflow: hidden; background: var(--lime); color: var(--lime-ink); border-block: 2px solid var(--lime-ink); }
+.ticker { position: relative; overflow: hidden; background: var(--lime); color: var(--lime-ink); border-block: 2px solid var(--lime-ink); }
 .track { display: flex; width: max-content; animation: marquee 64s linear infinite; }
-.ticker:hover .track { animation-play-state: paused; }
+@media (hover: hover) { .ticker:hover .track { animation-play-state: paused; } }
+.motion-paused .track, .motion-paused .badge .ring { animation-play-state: paused; }
+.ticker :focus-visible { outline-color: var(--lime-ink); outline-offset: 1px; }
+.motion-btn { position: absolute; z-index: 1; top: 0; bottom: 0; right: max(12px, env(safe-area-inset-right, 0px)); margin-block: auto; width: 40px; height: 40px; display: grid; place-items: center; border: 1.5px solid var(--lime-ink); border-radius: 50%; background: var(--lime); color: var(--lime-ink); transition: transform .15s var(--ease-out); }
+.motion-btn svg { width: 16px; height: 16px; stroke-width: 2.4; }
+.motion-btn .i-play, .motion-btn[aria-pressed="true"] .i-pause { display: none; }
+.motion-btn[aria-pressed="true"] .i-play { display: block; }
+@media (hover: hover) { .motion-btn:hover { background: var(--lime-ink); color: var(--lime); } }
 .track ul { display: flex; align-items: center; gap: 26px; padding: 14px 13px; white-space: nowrap; font-size: clamp(22px, 2.6vw, 34px); line-height: 1; }
 .track li { display: flex; align-items: center; gap: 26px; }
 .track li::after { content: ""; width: 11px; height: 11px; background: currentColor; transform: rotate(45deg); }
@@ -232,7 +246,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Bands and sections */
 .band { background: var(--band); color: var(--band-fg); }
 .section { padding-block: clamp(56px, 8vw, 112px); }
-section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--header-h)); }
 .sec-head { display: grid; gap: 14px; margin-bottom: clamp(28px, 4vw, 52px); }
 .h2 { max-width: 20ch; font-size: clamp(40px, 6vw, 88px); line-height: 0.92; text-wrap: balance; }
 .lede { max-width: 56ch; font-size: 17px; color: var(--muted); }
@@ -253,11 +266,12 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
 /* Work index */
 .index { border-top: 2px solid var(--fg); }
 .item { border-bottom: 1px solid var(--line); }
-.row { position: relative; isolation: isolate; width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 10px 16px; padding: 18px 6px; text-align: left; transition: color .2s ease; }
+.row-h { font: inherit; }
+.row { position: relative; isolation: isolate; width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 10px 16px; padding: 18px 6px; text-align: left; -webkit-tap-highlight-color: transparent; transition: color .2s ease; }
 @media (min-width: 860px) { .row { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 280px) 44px; padding: 22px 10px; } }
-.row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lime); transform: scaleY(0); transform-origin: bottom; transition: transform .25s ease; }
-.row[aria-expanded="true"]::before { transform: scaleY(1); }
-@media (hover: hover) { .row:hover::before { transform: scaleY(1); } .row:hover, .row:hover .num, .row:hover .cat { color: var(--lime-ink); } }
+.row::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lime); transform: scaleY(0); transform-origin: bottom; transition: transform .2s var(--ease-out); }
+.row[aria-expanded="true"]::before { transform: scaleY(1); transition-duration: .25s; }
+@media (hover: hover) { .row:hover::before { transform: scaleY(1); transition-duration: .25s; } .row:hover, .row:hover .num, .row:hover .cat { color: var(--lime-ink); } }
 .row[aria-expanded="true"] { color: var(--lime-ink); }
 .num { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.08em; color: var(--muted); }
 .row[aria-expanded="true"] .num, .row[aria-expanded="true"] .cat { color: var(--lime-ink); }
@@ -266,7 +280,7 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
 @media (min-width: 860px) { .cat { display: block; } }
 .flag { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; line-height: 1; padding: 6px 9px; border: 1.5px solid currentColor; border-radius: 999px; }
 .pm { width: 40px; height: 40px; display: grid; place-items: center; border: 1.5px solid currentColor; border-radius: 50%; }
-.pm svg { width: 16px; height: 16px; stroke-width: 2.4; transition: transform .2s ease; }
+.pm svg { width: 16px; height: 16px; stroke-width: 2.4; transition: transform .2s var(--ease-out); }
 .row[aria-expanded="true"] .pm svg { transform: rotate(45deg); }
 :root:not(.js) .pm { visibility: hidden; }
 .case { display: grid; gap: 28px; padding: 22px 6px 40px; }
@@ -289,9 +303,9 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
 .shard-axis { display: flex; justify-content: space-between; margin-top: 8px; }
 .evidence { display: grid; gap: 8px; }
 .pr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--fg); border-radius: 4px; text-decoration: none; transition: background-color .15s ease, color .15s ease; }
-.pr:hover { background: var(--fg); color: var(--bg); }
+@media (hover: hover) { .pr:hover { background: var(--fg); color: var(--bg); } }
 .merged { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--merged); }
-.pr:hover .merged { color: inherit; }
+@media (hover: hover) { .pr:hover .merged { color: inherit; } }
 .merged svg { width: 15px; height: 15px; stroke-width: 1.8; }
 .pr .ttl { min-width: 0; font-weight: 600; line-height: 1.4; }
 .pr .ref { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; }
@@ -315,7 +329,7 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
 .ba-after span:not(.sr):not(.nw) { display: inline-block; line-height: 1; padding: 0.08em 0.16em 0.04em; background: var(--lime); color: var(--lime-ink); }
 .ba-ev { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--band-muted); }
 .ba-ev a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--band-line); }
-.ba-ev a:hover { color: var(--lime); text-decoration-color: var(--lime); }
+@media (hover: hover) { .ba-ev a:hover { color: var(--lime); text-decoration-color: var(--lime); } }
 .ba-ev svg { width: 13px; height: 13px; }
 @media (min-width: 960px) { .ba-ev { text-align: right; } }
 
@@ -334,10 +348,11 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
 .points li { position: relative; max-width: 72ch; padding-left: 24px; }
 .points li::before { content: ""; position: absolute; left: 2px; top: 0.78em; width: 12px; height: 2px; background: var(--fg); }
 .projects { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
-.projects span { padding: 5px 10px; border-radius: 999px; background: var(--bg-2); font-size: 14px; }
-.more summary { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; list-style: none; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.projects li { padding: 5px 10px; border-radius: 999px; background: var(--bg-2); font-size: 14px; }
+.more summary { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; list-style: none; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .more summary:hover { text-decoration: underline; text-underline-offset: 5px; } }
 .more summary::-webkit-details-marker { display: none; }
-.more summary svg { width: 16px; height: 16px; stroke-width: 2.4; transition: transform .2s ease; }
+.more summary svg { width: 16px; height: 16px; stroke-width: 2.4; transition: transform .2s var(--ease-out); }
 .more[open] summary svg { transform: rotate(45deg); }
 .more .when-open { display: none; }
 .more[open] .when-open { display: inline; }
@@ -389,21 +404,35 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
 .contact-copy { max-width: 46ch; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; }
 .mail-row { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .mail { min-width: 0; font-family: var(--font-mono); font-size: clamp(17px, 2.4vw, 26px); font-weight: 600; padding-block: 8px; text-decoration: none; border-bottom: 2px solid var(--lime-ink); overflow-wrap: anywhere; }
+@media (hover: hover) { .mail:hover { box-shadow: 0 2px 0 var(--lime-ink); } }
 .contact .pill { border-color: var(--lime-ink); color: var(--lime-ink); }
-.contact .pill:hover { background: var(--lime-ink); color: var(--lime); }
+@media (hover: hover) { .contact .pill:hover { background: var(--lime-ink); color: var(--lime); } }
 .contact .pill-ink { background: var(--lime-ink); color: var(--lime); }
-.contact .pill-ink:hover { background: transparent; color: var(--lime-ink); }
+@media (hover: hover) { .contact .pill-ink:hover { background: transparent; color: var(--lime-ink); } }
 .contact-cta { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Footer */
 .foot { padding-block: 22px 30px; background: var(--band); color: var(--band-muted); }
 .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.foot a:hover { color: var(--lime); }
+@media (hover: hover) { .foot a:hover { color: var(--lime); } }
+
+/* Press feedback and touch targets */
+@media (prefers-reduced-motion: no-preference) {
+  .pill:active, .icon-btn:active, .motion-btn:active { transform: scale(0.96); }
+}
+@media (pointer: coarse), (max-width: 600px) {
+  .icon-btn, .motion-btn { width: 44px; height: 44px; }
+  .pill-sm, .more summary { min-height: 44px; }
+}
+@media (pointer: coarse) {
+  .nav a::after { content: ""; position: absolute; inset: -5px 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .motion-btn { display: none; }
 }
 </style>
 </head>
@@ -463,11 +492,11 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
             <svg class="ring" viewBox="0 0 200 200"><defs><path id="ring-path" d="M100 100m-80 0a80 80 0 1 1 160 0a80 80 0 1 1-160 0"/></defs><text><textPath href="#ring-path" textLength="498" lengthAdjust="spacing">Release-ready QA · SaaS · AI · eCommerce ·</textPath></text></svg>
             <img src="photo.png" alt="" width="360" height="360">
           </span>
-          <span class="l2note" aria-hidden="true">// Playwright + TypeScript<br>// API and performance testing<br>// SaaS, AI and eCommerce</span>
+          <span class="l2note" aria-hidden="true">// Playwright + TypeScript<br>// API testing<br>// SaaS, AI and eCommerce</span>
         </span>
       </h1>
       <div class="hero-foot">
-        <div class="intro"><p class="role-title display">Senior SQA Engineer</p><p class="pitch">I make SaaS and AI products release-ready with <b>Playwright and TypeScript</b> automation, API and performance testing, and CI that answers fast.<span class="pitch-more"> I lead test automation for <b>Dokan</b>, weDevs’ flagship marketplace.</span></p></div>
+        <div class="intro"><p class="role-title display">Senior SQA Engineer</p><p class="pitch">I make SaaS and AI products release-ready with <b>Playwright and TypeScript</b> automation, API testing, and CI that answers fast.<span class="pitch-more"> I lead test automation for <b>Dokan</b>, weDevs’ flagship marketplace.</span></p></div>
         <div class="cta">
           <a class="pill pill-lime" href="#contact">Email me <svg class="arw" aria-hidden="true"><use href="#i-arw"/></svg></a>
           <a class="pill pill-ghost" href="Shohanur_Rahman_Shohan_CV.pdf" target="_blank" rel="noopener" data-cv>Download CV <svg aria-hidden="true"><use href="#i-down"/></svg></a>
@@ -483,6 +512,7 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
   </section>
 
   <div class="ticker" role="region" aria-label="Tools I use every day">
+    <button class="motion-btn" id="motion-btn" type="button" aria-pressed="false" aria-label="Pause animations" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
     <div class="track">
       <ul class="display">
         <li>Playwright</li><li>TypeScript</li><li>REST API</li><li>Postman</li><li>k6</li><li>JMeter</li><li>GitHub Actions</li><li>Docker</li><li>Appium</li><li>Claude Code</li><li>Playwright MCP</li>
@@ -519,12 +549,12 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
       </div>
       <ol class="index">
         <li class="item">
-          <button class="row" type="button" id="row-dokan" aria-expanded="true" aria-controls="case-dokan" data-slug="dokan">
+          <h3 class="row-h"><button class="row" type="button" id="row-dokan" aria-expanded="true" aria-controls="case-dokan" data-slug="dokan">
             <span class="num">01</span>
             <span class="nm display">Dokan <span class="flag">Flagship</span></span>
             <span class="cat">Marketplace + Android app</span>
             <span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
-          </button>
+          </button></h3>
           <div class="case" id="case-dokan" role="region" aria-labelledby="row-dokan">
             <div class="case-head">
               <p class="desc">weDevs’ multi-vendor marketplace platform and its companion Android app. I lead its test automation and keep its CI fast.</p>
@@ -573,12 +603,12 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
         </li>
 
         <li class="item">
-          <button class="row" type="button" id="row-cartpilot" aria-expanded="false" aria-controls="case-cartpilot" data-slug="cartpilot">
+          <h3 class="row-h"><button class="row" type="button" id="row-cartpilot" aria-expanded="false" aria-controls="case-cartpilot" data-slug="cartpilot">
             <span class="num">02</span>
             <span class="nm display">CartPilot</span>
             <span class="cat">AI shopping assistant · SaaS</span>
             <span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
-          </button>
+          </button></h3>
           <div class="case" id="case-cartpilot" role="region" aria-labelledby="row-cartpilot">
             <div class="case-head">
               <p class="desc">AI shopping assistant that helps shoppers find and buy products by voice or text, run from a SaaS dashboard.</p>
@@ -616,12 +646,12 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
         </li>
 
         <li class="item">
-          <button class="row" type="button" id="row-tryaura" aria-expanded="false" aria-controls="case-tryaura" data-slug="tryaura">
+          <h3 class="row-h"><button class="row" type="button" id="row-tryaura" aria-expanded="false" aria-controls="case-tryaura" data-slug="tryaura">
             <span class="num">03</span>
             <span class="nm display">TryAura</span>
             <span class="cat">AI virtual try-on</span>
             <span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
-          </button>
+          </button></h3>
           <div class="case" id="case-tryaura" role="region" aria-labelledby="row-tryaura">
             <div class="case-head">
               <p class="desc">AI virtual try-on that lets shoppers see apparel on themselves before they buy.</p>
@@ -651,12 +681,12 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
         </li>
 
         <li class="item">
-          <button class="row" type="button" id="row-storegrowth" aria-expanded="false" aria-controls="case-storegrowth" data-slug="storegrowth">
+          <h3 class="row-h"><button class="row" type="button" id="row-storegrowth" aria-expanded="false" aria-controls="case-storegrowth" data-slug="storegrowth">
             <span class="num">04</span>
             <span class="nm display">StoreGrowth</span>
             <span class="cat">Sales toolkit · StorePulse</span>
             <span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
-          </button>
+          </button></h3>
           <div class="case" id="case-storegrowth" role="region" aria-labelledby="row-storegrowth">
             <div class="case-head">
               <p class="desc">Sales toolkit for online stores with checkout upsells, BOGO offers and countdown timers.</p>
@@ -691,12 +721,12 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
         </li>
 
         <li class="item">
-          <button class="row" type="button" id="row-flycrm" aria-expanded="false" aria-controls="case-flycrm" data-slug="flycrm">
+          <h3 class="row-h"><button class="row" type="button" id="row-flycrm" aria-expanded="false" aria-controls="case-flycrm" data-slug="flycrm">
             <span class="num">05</span>
             <span class="nm display">FlyCRM</span>
             <span class="cat">CRM · Business</span>
             <span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
-          </button>
+          </button></h3>
           <div class="case" id="case-flycrm" role="region" aria-labelledby="row-flycrm">
             <div class="case-head">
               <p class="desc">CRM with contacts, deal pipelines, quotes and invoices, and sales reports.</p>
@@ -732,12 +762,12 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
         </li>
 
         <li class="item">
-          <button class="row" type="button" id="row-flyhr" aria-expanded="false" aria-controls="case-flyhr" data-slug="flyhr">
+          <h3 class="row-h"><button class="row" type="button" id="row-flyhr" aria-expanded="false" aria-controls="case-flyhr" data-slug="flyhr">
             <span class="num">06</span>
             <span class="nm display">FlyHR</span>
             <span class="cat">HR management · Business</span>
             <span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
-          </button>
+          </button></h3>
           <div class="case" id="case-flyhr" role="region" aria-labelledby="row-flyhr">
             <div class="case-head">
               <p class="desc">HR management for growing teams, with employee records, leave policies and approvals, plus payroll, attendance and recruitment modules.</p>
@@ -765,12 +795,12 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
         </li>
 
         <li class="item">
-          <button class="row" type="button" id="row-wedocs" aria-expanded="false" aria-controls="case-wedocs" data-slug="wedocs">
+          <h3 class="row-h"><button class="row" type="button" id="row-wedocs" aria-expanded="false" aria-controls="case-wedocs" data-slug="wedocs">
             <span class="num">07</span>
             <span class="nm display">weDocs</span>
             <span class="cat">Docs + AI chatbot</span>
             <span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
-          </button>
+          </button></h3>
           <div class="case" id="case-wedocs" role="region" aria-labelledby="row-wedocs">
             <div class="case-head">
               <p class="desc">Documentation and knowledge-base platform with an AI chatbot and role-based access.</p>
@@ -805,12 +835,12 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
         </li>
 
         <li class="item">
-          <button class="row" type="button" id="row-wperp" aria-expanded="false" aria-controls="case-wperp" data-slug="wperp">
+          <h3 class="row-h"><button class="row" type="button" id="row-wperp" aria-expanded="false" aria-controls="case-wperp" data-slug="wperp">
             <span class="num">08</span>
             <span class="nm display">WP ERP</span>
             <span class="cat">HR · CRM · Accounting</span>
             <span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
-          </button>
+          </button></h3>
           <div class="case" id="case-wperp" role="region" aria-labelledby="row-wperp">
             <div class="case-head">
               <p class="desc">HR, CRM and accounting in one suite. I rebuilt its test suite in Playwright.</p>
@@ -907,7 +937,7 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
             <h3 class="display">QA Engineer</h3>
             <p class="org label">weDevs</p>
             <ul class="points">
-              <li>Lead end-to-end and REST API automation for Dokan in Playwright and TypeScript, including the Android app.</li>
+              <li>Lead end-to-end and REST API automation for Dokan in Playwright and TypeScript, and test its Android app.</li>
               <li>Own release testing for CartPilot, TryAura and StoreGrowth, from AI answer quality to billing rules and data integrity.</li>
               <li>Cut regression feedback time by running the end-to-end suite on 12 parallel GitHub Actions workers.</li>
             </ul>
@@ -916,7 +946,7 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
               <ul class="points">
                 <li>Maintain the shared Page Object Model framework behind the Dokan, StorePulse, FlyCRM, weDocs and WP ERP suites, and moved WP ERP from Codeception to Playwright.</li>
                 <li>Built AI-assisted testing workflows in Claude Code that draft test cases, check pages in a real browser through Playwright MCP and prepare bug reports with screenshots.</li>
-                <li>Validate REST APIs against OpenAPI contracts and run k6 load tests before major releases.</li>
+                <li>Validate REST APIs against OpenAPI contracts and run basic k6 load checks before releases.</li>
               </ul>
             </details>
           </div>
@@ -933,12 +963,12 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
               <li>Built Playwright and TypeScript automation frameworks from scratch, reused across client projects.</li>
               <li>Replaced manual regression with automated cross-browser suites for enterprise and government systems.</li>
             </ul>
-            <div class="projects" aria-label="Projects"><span>BEPZA Automation</span><span>VATPROMPT</span><span>ILO-GIZ project</span></div>
+            <ul class="projects" aria-label="Projects"><li>BEPZA Automation</li><li>VATPROMPT</li><li>ILO-GIZ project</li></ul>
             <details class="more">
               <summary><svg aria-hidden="true"><use href="#i-plus"/></svg><span class="when-closed">Show 2 more</span><span class="when-open">Show less</span></summary>
               <ul class="points">
                 <li>Ran the full QA cycle in Agile Scrum, from test planning and case design to defect triage, root-cause analysis in JIRA and release sign-off.</li>
-                <li>Load-tested key workflows with JMeter, tested Android apps with Appium and set up shared Postman collections for API testing.</li>
+                <li>Set up shared Postman collections for API testing, tested Android apps with Appium and ran basic JMeter load tests on key workflows.</li>
               </ul>
             </details>
           </div>
@@ -1027,9 +1057,9 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
       </div>
       <div class="skills">
         <div class="skill"><h3 class="label">Test automation</h3><p><span>Playwright</span><span>TypeScript</span><span>JavaScript</span><span>Appium</span><span>Page Object Model</span><span>Data-driven tests</span></p></div>
-        <div class="skill"><h3 class="label">API and performance</h3><p><span>REST APIs</span><span>Postman</span><span>Swagger, OpenAPI</span><span>k6</span><span>JMeter</span></p></div>
+        <div class="skill"><h3 class="label">API and load testing</h3><p><span>REST APIs</span><span>Postman</span><span>Swagger, OpenAPI</span><span>k6 and JMeter (basic)</span></p></div>
         <div class="skill"><h3 class="label">CI/CD</h3><p><span>GitHub Actions</span><span>Docker</span><span>Git</span><span>Node.js</span><span>Sharded runs</span></p></div>
-        <div class="skill"><h3 class="label">QA practice</h3><p><span>Test strategy</span><span>Risk-based testing</span><span>STLC, SDLC</span><span>Root-cause analysis</span><span>Release sign-off</span></p></div>
+        <div class="skill"><h3 class="label">QA practice</h3><p><span>Test strategy</span><span>Test plans and test cases from requirements</span><span>Risk-based testing</span><span>STLC, SDLC</span><span>Root-cause analysis</span><span>Release sign-off</span></p></div>
         <div class="skill"><h3 class="label">AI in QA</h3><p><span>Claude Code</span><span>Custom agents and skills</span><span>Guardrail hooks</span><span>Playwright MCP</span><span>AI output validation</span></p></div>
         <div class="skill"><h3 class="label">Process</h3><p><span>JIRA</span><span>TestRail</span><span>Agile, Scrum</span></p></div>
       </div>
@@ -1046,6 +1076,7 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
           <div class="mail-row">
             <a class="mail" id="email-addr" href="mailto:shohan.cse.qa@gmail.com">shohan.cse.qa@gmail.com</a>
             <button class="pill pill-sm" id="copy-email" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span></button>
+            <span class="sr" id="copy-status" role="status"></span>
           </div>
         </div>
         <div class="contact-cta">
@@ -1058,10 +1089,10 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
   </section>
 </main>
 
-<footer class="foot">
+<footer class="foot band">
   <div class="wrap foot-inner label">
     <p>© 2026 Shohanur Rahman Shohan · Dhaka, Bangladesh</p>
-    <a href="#top">Back to top ↑</a>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
 
@@ -1072,14 +1103,25 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
   var reduce = mq('(prefers-reduced-motion: reduce)').matches;
   var desktop = mq('(min-width: 1040px)');
 
+  /* iOS Safari only shows :active press states when a touch listener exists. */
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
   /* Theme toggle: follows the system until the visitor picks one. */
   var themeBtn = document.getElementById('theme-toggle');
+  var themeMetas = [].slice.call(document.querySelectorAll('meta[name="theme-color"]'));
   function isDark() {
     var t = root.getAttribute('data-theme');
     if (t === 'dark' || t === 'light') return t === 'dark';
     return mq('(prefers-color-scheme: dark)').matches;
   }
   function labelTheme() { themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme'); }
+  /* Once a theme is picked, the browser bar color follows it instead of the system. */
+  function syncThemeColor() {
+    if (!root.hasAttribute('data-theme')) return;
+    var bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+    if (bg) themeMetas.forEach(function (m) { m.setAttribute('content', bg); });
+  }
+  syncThemeColor();
   if (themeBtn) {
     labelTheme();
     themeBtn.addEventListener('click', function () {
@@ -1087,6 +1129,7 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
       labelTheme();
+      syncThemeColor();
     });
   }
 
@@ -1150,6 +1193,8 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
       var open = row.getAttribute('aria-expanded') !== 'true';
       rows.forEach(function (r) { if (r !== row) setRow(r, false); });
       setRow(row, open);
+      /* Keep the URL in step so an open product can be shared. */
+      try { history.replaceState(null, '', open ? '#' + row.getAttribute('data-slug') : location.pathname + location.search); } catch (e) {}
       if (open) {
         var top = row.getBoundingClientRect().top;
         if (top < 0 || top > window.innerHeight * 0.6) row.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -1188,23 +1233,43 @@ section[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--head
     counters.forEach(function (c) { var b = c.getBoundingClientRect(); if (b.top < window.innerHeight && b.bottom > 0) return; cio.observe(c); });
   }
 
-  /* Copy the email address. */
+  /* Pause control for the looping motion: the tool ticker and the badge ring. */
+  var motionBtn = document.getElementById('motion-btn');
+  if (motionBtn && !reduce) {
+    motionBtn.hidden = false;
+    motionBtn.addEventListener('click', function () {
+      var paused = motionBtn.getAttribute('aria-pressed') !== 'true';
+      motionBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      root.classList.toggle('motion-paused', paused);
+    });
+  }
+
+  /* Copy the email address; the result is also announced to screen readers. */
   var copyBtn = document.getElementById('copy-email');
   var addr = document.getElementById('email-addr');
+  var copyStatus = document.getElementById('copy-status');
   if (copyBtn && addr) {
     var label = copyBtn.querySelector('span');
-    var reset = function () { setTimeout(function () { label.textContent = 'Copy'; }, 1800); };
+    var resetTimer = null;
+    var show = function (msg) {
+      label.textContent = msg;
+      if (copyStatus) copyStatus.textContent = msg;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () {
+        label.textContent = 'Copy';
+        if (copyStatus) copyStatus.textContent = '';
+      }, 1800);
+    };
     copyBtn.addEventListener('click', function () {
       var text = addr.textContent.trim();
-      var done = function () { label.textContent = 'Copied'; reset(); };
+      var done = function () { show('Copied'); };
       var fallback = function () {
         var range = document.createRange();
         range.selectNodeContents(addr);
         var sel = window.getSelection();
         sel.removeAllRanges();
         sel.addRange(range);
-        label.textContent = 'Selected';
-        reset();
+        show('Selected');
       };
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
